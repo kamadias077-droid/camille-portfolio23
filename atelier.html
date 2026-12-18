@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 Digital Atelier — CAMILLE</title>
+    <meta name="description" content="Мастерская CAMILLE: CSS Playground и счётчик на JavaScript — учебные демонстрации, где код меняется в реальном времени.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <link rel="stylesheet" href="css/favorites.css">
+    <link rel="stylesheet" href="css/atelier.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="guide.html">Guide</a>
+            <a href="favorites.html" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="guide.html">Путеводитель</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-atelier hall-hero-short">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Atelier</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Зал 02</p>
+                    <h1>Digital Atelier <em>Create. Experiment. Learn.</em></h1>
+                    <p class="hall-hero-lead">
+                        Мастерская, где можно менять код и сразу видеть результат.
+                        Все примеры ниже — учебные демонстрации, а не работы автора.
+                    </p>
+                    <div class="hall-hero-actions">
+                        <a class="button" href="#css-playground">CSS Playground →</a>
+                        <a class="button button-outline" href="#js-lab">JavaScript Lab</a>
+                        <a class="button button-outline" href="#html-lab">HTML Lab</a>
+                        <a class="button button-outline" href="#ux-challenge">UX/UI Challenge</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container atelier">
+            <section class="lab" id="css-playground">
+                <h2><span>02</span> CSS Playground</h2>
+                <p class="lab-help">Двигай ползунки: блок справа и CSS-код под ним обновляются сразу.</p>
+
+                <div class="lab-grid">
+                    <form class="controls" id="cssControls" onsubmit="return false">
+                        <label>Фон <input type="color" id="bgColor" value="#4a1720"></label>
+                        <label>Цвет текста <input type="color" id="textColor" value="#e8d8ba"></label>
+                        <label>Размер шрифта <input type="range" id="fontSize" min="12" max="40" value="20"></label>
+                        <label>Ширина <input type="range" id="boxWidth" min="120" max="360" value="260"></label>
+                        <label>Padding <input type="range" id="padding" min="0" max="60" value="24"></label>
+                        <label>Border radius <input type="range" id="radius" min="0" max="80" value="12"></label>
+                        <label>Рамка <input type="range" id="borderWidth" min="0" max="10" value="2"></label>
+                        <label>Тень <input type="range" id="shadow" min="0" max="60" value="20"></label>
+                        <label>Прозрачность <input type="range" id="opacity" min="20" max="100" value="100"></label>
+                        <label>Поворот <input type="range" id="rotate" min="-20" max="20" value="0"></label>
+
+                        <div class="button-row">
+                            <button type="button" data-preset="museum">Музей</button>
+                            <button type="button" data-preset="light">Светлый</button>
+                            <button type="button" data-preset="round">Круглый</button>
+                            <button type="button" id="randomize">Randomize</button>
+                            <button type="button" id="resetCss">Reset</button>
+                        </div>
+                    </form>
+
+                    <div class="preview-area">
+                        <div class="preview-box" id="previewBox">Экспонат CAMILLE</div>
+                    </div>
+                </div>
+
+                <pre class="code-output" id="cssCode"></pre>
+                <button class="copy-button" id="copyCss" type="button">Copy CSS</button>
+                <span class="copy-status" id="copyStatus" role="status"></span>
+                <div class="lab-actions"></div>
+            </section>
+
+            <section class="lab" id="js-lab">
+                <h2><span>03</span> JavaScript Lab: счётчик</h2>
+                <p class="lab-help">Нажми кнопки: JavaScript меняет число и условие подсказки.</p>
+
+                <div class="counter">
+                    <button type="button" id="counterMinus" aria-label="Уменьшить">−</button>
+                    <output id="counterValue">0</output>
+                    <button type="button" id="counterPlus" aria-label="Увеличить">+</button>
+                    <button type="button" id="counterReset">Reset</button>
+                </div>
+
+                <p class="explain" id="counterExplain">
+                    Число равно 0. Условие if (count &gt; 0) не выполняется.
+                </p>
+                <pre class="code-output">let count = 0;
+
+    plusButton.addEventListener("click", function () {
+        count = count + 1;
+        output.textContent = count;
+    });</pre>
+                <div class="lab-actions"></div>
+            </section>
+
+            <section class="lab" id="html-lab">
+                <h2><span>04</span> HTML Lab</h2>
+                <p class="lab-help">Пишите HTML слева: результат справа обновляется сразу. Кнопки вставляют готовые заготовки в то место, где стоит курсор.</p>
+
+                <div class="hl-snippets" role="group" aria-label="Заготовки элементов">
+                    <button type="button" data-snippet="h1">Заголовок</button>
+                    <button type="button" data-snippet="p">Текст</button>
+                    <button type="button" data-snippet="img">Изображение</button>
+                    <button type="button" data-snippet="a">Ссылка</button>
+                    <button type="button" data-snippet="ul">Список</button>
+                    <button type="button" data-snippet="button">Кнопка</button>
+                </div>
+
+                <div class="lab-grid">
+                    <div class="hl-pane">
+                        <label class="hl-label" for="htmlEditor">HTML-код</label>
+                        <textarea class="hl-editor" id="htmlEditor" rows="14" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+                    </div>
+                    <div class="hl-pane">
+                        <span class="hl-label" id="htmlPreviewLabel">Предпросмотр</span>
+                        <iframe class="hl-preview" id="htmlPreview" title="Предпросмотр HTML-кода" sandbox="" data-empty="true"></iframe>
+                    </div>
+                </div>
+
+                <div class="button-row hl-actions">
+                    <button type="button" id="htmlCheck">Проверить задания</button>
+                    <button type="button" id="htmlCopy">Копировать код</button>
+                    <button type="button" id="htmlReset">Сбросить</button>
+                </div>
+                <span class="copy-status" id="htmlStatus" role="status"></span>
+
+                <h3 class="hl-tasks-title">Практические задания</h3>
+                <ol class="hl-tasks" id="htmlTasks"></ol>
+                <p class="hl-score" id="htmlScore" role="status"></p>
+                <div class="lab-actions"></div>
+            </section>
+
+            <section class="lab" id="ux-challenge">
+                <h2><span>05</span> UX/UI Challenge</h2>
+                <p class="lab-help">Восемь заданий: выберите более удачный вариант интерфейса. После ответа появится объяснение. Прогресс сохраняется в браузере.</p>
+
+                <p class="ux-status" id="uxStatus" role="status"></p>
+                <div class="ux-progress" aria-hidden="true"><div class="ux-progress-bar" id="uxBar"></div></div>
+
+                <div class="ux-stage" id="uxStage"></div>
+                <div class="lab-actions"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a class="footer-link-guide" href="guide.html">Путеводитель</a></li>
+                        <li><a href="favorites.html">Избранное</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/visited.js"></script>
+    <script src="js/atelier.js"></script>
+    <script src="js/html-lab.js"></script>
+    <script src="js/ux-challenge.js"></script>
+    <script src="js/hall.js"></script>
+    <script src="js/favorites.js"></script>
+</body>
+</html>

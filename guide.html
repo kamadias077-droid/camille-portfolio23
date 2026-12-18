@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путеводитель — CAMILLE</title>
+    <meta name="description" content="Карта разделов портфолио CAMILLE: учебные работы, мастерская, проекты Figma и Blender, контакты.">
+    <link rel="icon" href="assets/images/ui/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/hall.css">
+    <link rel="stylesheet" href="css/favorites.css">
+    <script src="js/page-init.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">CAMILLE</a>
+
+        <nav class="topnav" aria-label="Основная навигация">
+            <a href="index.html">Main</a>
+            <a href="about.html">About</a>
+            <a href="guide.html" aria-current="page">Guide</a>
+            <a href="favorites.html" id="favoritesLink">Favorites</a>
+        </nav>
+
+        <button class="menu-button" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">
+            Menu ☰
+        </button>
+    </header>
+
+    <!-- Полноэкранное меню с картой музея: заполняется скриптом js/hall.js -->
+    <div class="menu" id="menu" hidden>
+        <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button>
+
+        <ol class="hall-list" id="hallList"></ol>
+
+        <svg class="map" viewBox="0 0 360 240" role="img" aria-label="План музея">
+            <g id="mapRooms"></g>
+        </svg>
+
+        <nav class="menu-rooms" aria-label="Все разделы музея">
+            <p class="menu-rooms-title">Все разделы</p>
+            <a href="works.html">Учебные работы</a>
+            <a href="works-safety.html">Техника безопасности</a>
+            <a href="works-os.html">Операционные системы</a>
+            <a href="works-hardware.html">Оборудование</a>
+            <a href="works-infosec.html">Информационная безопасность</a>
+            <a href="atelier.html">Мастерская</a>
+            <a href="ux-ui.html">UX/UI</a>
+            <a href="html-css.html">HTML и CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="data.html">Данные</a>
+            <a href="blender.html">Blender</a>
+            <a href="figma.html">Figma</a>
+            <a href="about.html">Обо мне</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="guide.html">Путеводитель</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="admin.html">Вход для владельца</a>
+        </nav>
+
+        <p class="map-legend">
+            ◆ текущий зал &nbsp; ● посещён &nbsp; ○ ещё не посещён
+        </p>
+        <button class="reset-button" id="resetProgress" type="button">Сбросить прогресс</button>
+    </div>
+
+    <main id="main">
+        <section class="hall-hero hall-hero-guide hall-hero-short">
+            <div class="hall-hero-bg" data-parallax="0.18" aria-hidden="true"></div>
+            <div class="container hall-hero-inner">
+                <nav class="crumbs" aria-label="Хлебные крошки">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">•</span>
+                    <span aria-current="page">Guide</span>
+                </nav>
+
+                <div class="hall-hero-text">
+                    <p class="eyebrow">Путеводитель</p>
+                    <h1>Карта <em>музея</em></h1>
+                    <p class="hall-hero-lead">Все разделы портфолио в одном месте: выберите зал и переходите сразу к нужному материалу.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container guide-page">
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>00</span> The Entrance <small>Главная страница</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="index.html"><strong>Главная</strong><span>Вход в музей: вступление, план залов и счётчик посещённых залов.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>01</span> Academic Gallery <small>Учебные работы</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="works.html"><strong>Практика по темам</strong><span>Все работы с поиском, фильтрами и сортировкой.</span></a></li>
+                    <li class="guide-card"><a href="works-safety.html"><strong>Техника безопасности</strong><span>Правила безопасной работы и организация рабочего места.</span></a></li>
+                    <li class="guide-card"><a href="works-os.html"><strong>Операционные системы</strong><span>Установка систем, виртуальные машины, лицензирование.</span></a></li>
+                    <li class="guide-card"><a href="works-hardware.html"><strong>Компьютерное оборудование</strong><span>Комплектующие, диагностика, ремонт периферии.</span></a></li>
+                    <li class="guide-card"><a href="works-infosec.html"><strong>Информационная безопасность</strong><span>Антивирусы, защита данных, резервное копирование.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>02</span> Digital Atelier <small>Практика и код</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="atelier.html"><strong>Мастерская</strong><span>CSS Playground, JavaScript Lab, HTML Lab и UX/UI Challenge.</span></a></li>
+                    <li class="guide-card"><a href="ux-ui.html"><strong>UX/UI</strong><span>Восемь принципов дизайна, применённых в портфолио.</span></a></li>
+                    <li class="guide-card"><a href="html-css.html"><strong>HTML и CSS</strong><span>Элементы и свойства, из которых собран сайт.</span></a></li>
+                    <li class="guide-card"><a href="javascript.html"><strong>JavaScript</strong><span>Скрипты сайта: тема, меню, поиск, галерея, формы.</span></a></li>
+                    <li class="guide-card"><a href="data.html"><strong>Данные</strong><span>Словарь терминов, который загружается из базы данных.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>03</span> Project Gallery <small>Figma и Blender</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="figma.html"><strong>Figma</strong><span>Три проекта с интерактивными прототипами.</span></a></li>
+                    <li class="guide-card"><a href="blender.html"><strong>Blender</strong><span>Две 3D-сцены: «Музыкальная студия» и «Колизей».</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>04</span> Author's Chamber <small>Об авторе</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="about.html"><strong>Обо мне</strong><span>Цели, направления и навыки автора.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>05</span> Guestbook <small>Связь</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="contacts.html"><strong>Контакты</strong><span>Форма обратной связи.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>+</span> Сервис <small>Для удобства</small></h2>
+                <ul class="guide-grid">
+                    <li class="guide-card"><a href="favorites.html"><strong>Избранное</strong><span>Проекты и залы, которые вы отметили звёздочкой.</span></a></li>
+                    <li class="guide-card"><a href="admin.html"><strong>Вход для владельца</strong><span>Панель управления сообщениями и словарём. Нужен вход.</span></a></li>
+                </ul>
+            </section>
+
+            <section class="guide-hall reveal">
+                <h2 class="guide-hall-title"><span>?</span> Как пользоваться <small>Коротко</small></h2>
+                <ul class="guide-tips">
+                    <li>Кнопка <strong>Menu</strong> открывает план музея и список всех разделов.</li>
+                    <li>Кнопка <strong>☆ В избранное</strong> есть у проектов Figma и Blender, залов работ и инструментов мастерской. Список хранится в вашем браузере и остаётся после перезагрузки.</li>
+                    <li>Залы, которые вы уже посетили, отмечаются на плане музея. Прогресс можно сбросить в меню.</li>
+                    <li>Фотографии и скриншоты открываются крупно по нажатию.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">CAMILLE</div>
+                    <p class="footer-motto">Explore • Learn • Create</p>
+                    <p class="footer-sub">Personal Digital Museum</p>
+                </div>
+
+                <nav aria-label="Разделы сайта">
+                    <h4>Залы музея</h4>
+                    <ul class="footer-links footer-links-two">
+                        <li><a href="about.html">Обо мне</a></li>
+                        <li><a href="works.html">Учебные работы</a></li>
+                        <li><a href="blender.html">Blender</a></li>
+                        <li><a href="figma.html">Figma</a></li>
+                        <li><a href="ux-ui.html">UX/UI</a></li>
+                        <li><a href="html-css.html">HTML и CSS</a></li>
+                        <li><a href="javascript.html">JavaScript</a></li>
+                        <li><a href="data.html">Данные</a></li>
+                        <li><a href="atelier.html">Мастерская</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a class="footer-link-guide" href="guide.html">Путеводитель</a></li>
+                        <li><a href="favorites.html">Избранное</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>Ахметов Камиль</li>
+                        <li>Группа WEB-135</li>
+                        <li>Web Design, 2 курс</li>
+                        <li>2026 год</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Индивидуальный учебный проект</span>
+                <span>© 2026 CAMILLE &nbsp;·&nbsp; <a href="admin.html">Вход для владельца</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/visited.js"></script>
+    <script src="js/hall.js"></script>
+    <script src="js/favorites.js"></script>
+</body>
+</html>
